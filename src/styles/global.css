@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Tema y estilos globales */
+:root {
+	--fm-bg: #0b1220;          /* slate-950 aproximado */
+	--fm-bg-2: #0f172a;        /* slate-900 */
+	--fm-text: #e2e8f0;        /* slate-200 */
+	--fm-text-muted: #94a3b8;  /* slate-400 */
+	--fm-accent: #06b6d4;      /* cyan-500 */
+	--fm-accent-600: #0891b2;  /* cyan-600 */
+}
+
+html {
+	color-scheme: dark; /* Indica modo oscuro a los navegadores */
+}
+
+body {
+	background: var(--fm-bg);
+	color: var(--fm-text);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+a {
+	color: var(--fm-accent);
+}
+
+/* Scrollbar estilizado (soporte en navegadores WebKit/Chromium) */
+*::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+*::-webkit-scrollbar-track {
+	background: #0f172a;
+}
+*::-webkit-scrollbar-thumb {
+	background: #0b3640; /* tono turquesa oscuro */
+	border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+	background: #0d4b58;
+}
+
+/* Utilidades mínimas para acento */
+.accent {
+	color: var(--fm-accent);
+}
+.accent-bg {
+	background-color: var(--fm-accent);
+}

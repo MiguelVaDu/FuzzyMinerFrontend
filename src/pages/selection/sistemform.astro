@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EvaluatorOrchestrator from '../../components/EvaluatorOrchestrator';
+---
+
+<BaseLayout navItems={['Inicio']}>
+  <section class="max-w-5xl mx-auto px-4 py-12 grid gap-8">
+    <div class="mb-2">
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white">Sistema de evaluación</h1>
+      <p class="mt-3 text-lg text-slate-300">Completa los criterios y obtén la elegibilidad del proveedor.</p>
+    </div>
+
+    <!-- Hidratar un pequeño orquestador React para manejar estado entre formulario y resultados -->
+    <EvaluatorOrchestrator client:load />
+  </section>
+</BaseLayout>
+      

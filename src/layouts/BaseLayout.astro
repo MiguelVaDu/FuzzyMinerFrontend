@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+const { showNav = true, navItems = ['Inicio', 'Evaluar'] } = Astro.props as {
+  showNav?: boolean;
+  navItems?: Array<'Inicio' | 'Evaluar'>;
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+  <link rel="icon" type="image/png" href="/LogoFuzzyMiner.png" />
+    <meta name="generator" content={Astro.generator} />
+    <title>FuzzyMiner</title>
+  </head>
+  <body class="bg-slate-950 text-slate-100">
+    {showNav && (
+      <header class="w-full border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+          <a href="/" class="flex items-center gap-3">
+            <img src="/LogoFuzzyMiner.png" alt="FuzzyMiner" class="h-8 w-auto" />
+            <span class="text-white font-semibold tracking-wide">FuzzyMiner</span>
+          </a>
+          <nav class="text-sm text-slate-300 gap-4 flex">
+            {navItems.includes('Inicio') && (<a href="/" class="transition hover:text-white hover:underline underline-offset-4 decoration-cyan-400">Inicio</a>)}
+            {navItems.includes('Evaluar') && (<a href="/selection/sistemform" class="transition hover:text-white hover:underline underline-offset-4 decoration-cyan-400">Evaluar</a>)}
+          </nav>
+        </div>
+      </header>
+    )}
+
+    <main class="min-h-[calc(100dvh-56px)] bg-gradient-to-b from-slate-950 to-slate-900">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-800 bg-slate-900">
+      <div class="max-w-5xl mx-auto px-4 py-6 text-xs text-slate-400">
+        © {new Date().getFullYear()} FuzzyMiner — Selección de proveedores con lógica difusa
+      </div>
+    </footer>
+  </body>
+</html>
